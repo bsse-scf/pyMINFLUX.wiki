@@ -19,6 +19,9 @@ Currently, pyMINFLUX is compatible only with the default acquisition sequences i
 
 # pyMINFLUX main window
 
+![1_MainWindow](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/6517e3d2-476c-4c5b-a89b-d9cd58a0df88)
+Image 1: pyMINFLUX main window.
+
 ## Pipeline toolbar
 
 The left part of the pyMINFLUX main window contains links and shortcuts to all the analysis tools in the suggested workflow order (**color unmixing**, followed by **fluorophore selection** and **filtering**).
