@@ -115,4 +115,5 @@ The **Options** window allows to customize several aspects of the software:
 
 # Known issues
 
--   The **Export** function takes into account the active fluorophore selection. While all options for the **Active color** drop-down will work as expected when exporting as a `.csv` file, exporting as `.npy` file **will only work if **Active color** is set to `All`**. This is already fixed in the master branch and will be released as a fix soon.
+-   The **Export** function takes into account the active fluorophore selection. While all options for the **Active color** drop-down will work as expected when exporting as a `.csv` file, exporting as `.npy` file **will only work if Active color is set to `All`**. This is already fixed in the master branch and will be released as a fix soon.
+-   The macOS application will crash when closing the 3D plotter. We are investigating the issue. In general,  however, since packaging Python apps into macOS app bundles is a notoriously brittle process, we recommend to [install pyMINFLUX via `conda` and `pip`](https://github.com/bsse-scf/pyMINFLUX#pip).
