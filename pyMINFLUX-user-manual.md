@@ -4,6 +4,9 @@
 
 `RMB`: Right mouse button
 
+<br>
+<br>
+
 # Importing data into pyMINFLUX
 
 pyMINFLUX can open MINFLUX datasets exported from Abberior Imspector in
@@ -17,14 +20,21 @@ Currently, pyMINFLUX is compatible only with the default acquisition sequences i
 | `cfr`               | 4          | 6          |
 | `dcr`, `eco`, `loc` | 4          | 9          |
 
+<br>
+<br>
+
 # pyMINFLUX main window
 
 ![1_MainWindow](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/5e6a2735-7f71-4ad5-8eb9-4f17cbc1a7e6)
 Image 1: pyMINFLUX main window.
 
+<br>
+
 ## Pipeline toolbar
 
 The left part of the pyMINFLUX main window contains links and shortcuts to all the analysis tools in the suggested workflow order (**color unmixing**, followed by **fluorophore selection** and **filtering**).
+
+<br>
 
 ## Data Plotter
 
@@ -35,13 +45,21 @@ The Data Plotter view can be exported as an image (`RMB > Export...`). Additiona
 The toolbar under the Data Plotter includes the settings for color-coding the localizations (either by trace or fluorophore ID), the option to draw only the average localization for each trace ID, and the drop-down
 menus to select any MINFLUX variable (`tid`, `tim`, `x`, `y`, `z`, `efo`, `cfr`, `eco`, `dcr`, `dwell` time and the fluorophore ID `fluo`) to be plotted instead of the default `x` and `y`.
 
+<br>
+
 ## Dataframe inspector
 
 This panel allows for manual inspection of all MINFLUX variables for the localizations selected in the Data Plotter (either by clicking or with the selection box).
 
+<br>
+<br>
+
+
 # Filtering tools
 
 > Implementation detail: internally, localizations that are removed from the various filters are not dropped from the dataframe; instead, they are just flagged as rejected. The **Reset** button quickly reverts the dataset to its original state by reverting the flag.
+
+<br>
 
 ## DCR unmixing
 
@@ -64,6 +82,8 @@ Image 4: Manual unmixing toolbar.
 
 Regardless of the method used, the **Assign** button assigns a specific fluorophore ID to each localization in the dataframe. The **Active color** drop-down menu in the pipeline toolbar (Image 1, C) can then be used to select the fluorophore that will be plotted in the main Plotter and that will be affected by the filtering tools. Additionally, color-coding by fluorophore ID can be used (via the drop-down menu in the Data Plotter toolbar).
 
+<br>
+
 ## Time Inspector
 
 The Time Inspector can be accessed through the corresponding button in the pipeline toolbar (Image 1, D). By default, it shows the number of localizations per minute over the course of the MINFLUX measurement. Alternatively, the average localization precision per minute (optionally weighted by its standard error) can be selected from the drop-down menu (Image 5, A).
@@ -73,6 +93,8 @@ Image 5: Time Inspector window.
 
 The Time Inspector allows time-based cropping of the dataset, for instance to remove the initial minutes of the acquisition or an interval with poor sample stabilization. For this purpose, the ROI on the histogram can
 be resized and dragged, and the localizations included in it can be either kept or removed by clicking the corresponding button in the toolbar at the top (Image 5, B and C respectively).
+
+<br>
 
 ## Analyzer
 
@@ -119,9 +141,15 @@ This metric is updated in real time, reflecting the changes on the dataset upon 
 
 > Please note that in case of 2D acquisition, the `z` axis is ignored.
 
+<br>
+<br>
+
 # Data export
 
 The filtered dataset can be exported in the **NumPy** (`*.npy`) or **comma-separated value** (`*.csv`) formats with the **Export** button in the Pipeline Toolbar. Please notice that localizations that were filtered out will be physically discarded in the exported files.
+
+<br>
+<br>
 
 # Global settings
 
@@ -136,6 +164,9 @@ The **Options** window allows to customize several aspects of the software:
 4.  **Default plot range** for `efo`, `cfr` and the localization precision histograms in the Analyzer.
     
 5.  Whether to **use the `eco` value as weighting factor** during the calculation of the average localization position for each trace ID.
+
+<br>
+<br>
 
 # Known issues
 
