@@ -7,7 +7,7 @@
 # Importing data into pyMINFLUX
 
 pyMINFLUX can open MINFLUX datasets exported from Abberior Imspector in
-either NumPy (`*.npy`) or Matlab (`*.mat`) format. Use the `Load` button in the main window or `File > Load` to select the file to be opened.
+either NumPy (`*.npy`) or Matlab (`*.mat`) format. Use the `Load` button in the main window (Image 1, A) or `File > Load` to select the file to be opened.
 
 Currently, pyMINFLUX is compatible only with the default acquisition sequences included with the MINFLUX system. The internal dataframe is built by importing the MINFLUX variables from the following iterations:
 
@@ -19,7 +19,7 @@ Currently, pyMINFLUX is compatible only with the default acquisition sequences i
 
 # pyMINFLUX main window
 
-![1_MainWindow](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/6517e3d2-476c-4c5b-a89b-d9cd58a0df88)
+![1_MainWindow](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/5e6a2735-7f71-4ad5-8eb9-4f17cbc1a7e6)
 Image 1: pyMINFLUX main window.
 
 ## Pipeline toolbar
@@ -45,32 +45,50 @@ This panel allows for manual inspection of all MINFLUX variables for the localiz
 
 ## DCR unmixing
 
-The Unmixer can be accessed through the corresponding button in the pipeline toolbar. It defaults to displaying a histogram with the distribution of `dcr` values in the dataset (the bin size is automatically calculated according to the data range, but it can also be manually adjusted in the **Histogram settings** tab).
+The Unmixer can be accessed through the corresponding button in the pipeline toolbar (Image 1, B). It defaults to displaying a histogram with the distribution of `dcr` values in the dataset (the bin size is automatically calculated according to the data range, but it can also be manually adjusted in the **Histogram settings** tab).
+
+![2 1_UnmixerFull](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/aa5170b9-98ab-4031-8d56-1c8ecde4c9f0)
+Image 2: Unmixer window.
 
 For two-color MINFLUX datasets, localizations can be assigned to a specific fluorophore species based on its `dcr` value in two ways:
 
 1.  **Automatic assignment**: after specifying the number of fluorophores in the drop-down menu, the **Detect** button applies a Gaussian-mixture model fitting to separate the two populations, each one highlighted with a different color in the histogram.
+
+![2 2_UnmixerInset_Auto](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/280e1177-0250-47d0-b9dc-aea086ddde18)
+Image 3: Automatic unmixing toolbar.
     
 2.  **Manual assignment**: the user enters a `dcr` threshold value to split the distribution; the **Preview** button highlights the resulting populations.
 
-Regardless of the method used, the **Assign** button assigns a specific fluorophore ID to each localization in the dataframe. The **Active color** drop-down menu in the pipeline toolbar can then be used to select the fluorophore that will be plotted in the main Plotter and that will be affected by the filtering tools. Additionally, color-coding by fluorophore ID can be used (via the drop-down menu in the Data Plotter toolbar).
+![2 3_UnmixerInset_Manual](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/399569d0-4bce-4f8c-b924-f8daa07a25e8)
+Image 4: Manual unmixing toolbar.
+
+Regardless of the method used, the **Assign** button assigns a specific fluorophore ID to each localization in the dataframe. The **Active color** drop-down menu in the pipeline toolbar (Image 1, C) can then be used to select the fluorophore that will be plotted in the main Plotter and that will be affected by the filtering tools. Additionally, color-coding by fluorophore ID can be used (via the drop-down menu in the Data Plotter toolbar).
 
 ## Time Inspector
 
-The Time Inspector can be accessed through the corresponding button in the pipeline toolbar. By default, it shows the number of localizations per minute over the course of the MINFLUX measurement. Alternatively, the average localization precision per minute (optionally weighted by its standard error) can be selected from the drop-down menu.
+The Time Inspector can be accessed through the corresponding button in the pipeline toolbar (Image 1, D). By default, it shows the number of localizations per minute over the course of the MINFLUX measurement. Alternatively, the average localization precision per minute (optionally weighted by its standard error) can be selected from the drop-down menu (Image 5, A).
+
+![3_TimeInspector](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/de9c47c5-a0a8-4404-8c27-08abddcd8b7a)
+Image 5: Time Inspector window.
 
 The Time Inspector allows time-based cropping of the dataset, for instance to remove the initial minutes of the acquisition or an interval with poor sample stabilization. For this purpose, the ROI on the histogram can
-be resized and dragged, and the localizations included in it can be either kept or removed by clicking the corresponding button in the toolbar at the top.
+be resized and dragged, and the localizations included in it can be either kept or removed by clicking the corresponding button in the toolbar at the top (Image 5, B and C respectively).
 
 ## Analyzer
 
-The Analyzer can be accessed through the corresponding button in the pipeline toolbar, it includes the `efo` and `cfr` profile for the active fluorophore, as well as the localization precision distribution for all axis.
+The Analyzer can be accessed through the corresponding button in the pipeline toolbar (Image 1, E), it includes the `efo` and `cfr` profile for the active fluorophore (Image 6, A and B respectively), as well as the localization precision distribution for all axis (Image 6, C).
+
+![4 1_AnalyzerFull](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/baf006d4-c97e-4fe2-afe6-6bac4e4e2ce1)
+Image 6: Analyzer window.
 
 ### EFO filtering
 
 The `efo` distribution plot in the Analyzer allows for a quick assessment of whether the MINFLUX measurement was carried out in the single-molecule regime. By analyzing the overall profile and comparing it to the results acquired with standard samples under the same conditions, the localizations originating from multiple emitters can be filtered out. This process can be approached in two ways:
 
 1.  **Automatic thresholding**: for this, the expected frequency of single emitters (in Hz) indicated in the corresponding field in the **EFO Thresholding** tab is used. The **Detect** button will automatically find the minimum in the histogram closest to twice the expected frequency. Please notice that the expected frequency can be set and saved in the application options.
+
+![4 2_AnalyzerInset_efo](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/086c8146-5a7f-4a4a-8792-b000dca6deac)
+Image 7: Efo automatic thresholding toolbar.
     
 2.  **Manual thresholding**: this can be done by manually indicating the values in the Pipeline Toolbar text boxes or by using the ROI in the Analyzer window (either dragging the ROI itself, or setting the ROI ranges via the `RMB` context menu).
 
@@ -80,6 +98,9 @@ The `cfr` distribution plot in the Analyzer allows for a quick assessment of the
 Two approaches can be used again to approach `cfr` filtering:
 
 1.  **Automatic thresholding**: for this, the `cfr` measurements are expected to be approximately normally distributed. The (lower and/or upper) cutoff values are defined as the user-specified number of robust standard deviations (the mean absolute deviation divided by 0.67449) away from the median.
+
+![4 3_AnalyzerInset_cfr](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/c6179bbc-889e-42c1-ab54-669ea710fffd)
+Image 8: Cfr automatic thresholding toolbar.
     
 2.  **Manual thresholding**: this can be done by manually indicating the values in the Pipeline Toolbar text boxes or by using the ROI in the Analyzer window (either dragging the ROI itself, or setting the ROI ranges on the `RMB` context menu).
 
