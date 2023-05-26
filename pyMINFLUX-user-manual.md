@@ -167,6 +167,13 @@ The filtered dataset can be exported in the **NumPy** (`*.npy`) or **comma-separ
 <br>
 <br>
 
+# Plot export
+
+All plots can be exported as high-resolution `.png` files via the `Export plot` entry in the `RMB` context menu. The resolution (DPI) of the figure can be set in the **Global settings** (see below).
+
+<br>
+<br>
+
 # Global settings
 
 The **Options** window allows to customize several aspects of the software:
