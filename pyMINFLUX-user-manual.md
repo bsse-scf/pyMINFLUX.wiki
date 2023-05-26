@@ -172,14 +172,18 @@ The filtered dataset can be exported in the **NumPy** (`*.npy`) or **comma-separ
 The **Options** window allows to customize several aspects of the software:
 
 1.  **Minimum number of trace localizations** allows to select the minimum number of localizations within a trace to be considered for plotting and precision calculation. This is applied upon loading and after each filtering step (that it, if the length of a trace falls under the threshold after any filtering step, it will be dropped).
-    
-2.  **Bin size** to be used for `efo` distribution plotting on the Analyzer (it defaults to 1 kHz)
 
-3.  **Expected default frequency for single emitters** to be used for automated `efo` threshold selection.
+2.  **z scaling factor** to compensate for the refractive index mismatch between the coverglass and the sample.
+   
+3.  **Bin size** to be used for `efo` distribution plotting on the Analyzer (it defaults to 1 kHz)
+
+4.  **Expected default frequency for single emitters** to be used for automated `efo` threshold selection.
     
-4.  **Default plot range** for `efo`, `cfr` and the localization precision histograms in the Analyzer.
+5.  **Default plot range** for `efo`, `cfr` and the localization precision histograms in the Analyzer.
     
-5.  Whether to **use the `eco` value as weighting factor** during the calculation of the average localization position for each trace ID.
+6.  Whether to **use the `eco` value as weighting factor** during the calculation of the average localization position for each trace ID.
+
+7.  **Resolution** (in dots per inch) for the all plots when exported as .png images.
 
 <br>
 <br>
