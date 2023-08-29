@@ -7,10 +7,17 @@
 <br>
 <br>
 
-# Importing data into pyMINFLUX
+# Loading and importing data into pyMINFLUX
 
-pyMINFLUX can open MINFLUX datasets exported from Abberior Imspector in
-either NumPy (`*.npy`) or Matlab (`*.mat`) format. Use the `Load` button in the main window (Image 1, A) or `File > Load` to select the file to be opened.
+pyMINFLUX can import MINFLUX datasets exported from Abberior Imspector in
+either NumPy (`*.npy`) or Matlab (`*.mat`) format or load datasets saved in its own `.pmx` format. The native `.pmx` format also stores information about performed analysis and settings used. 
+
+To open a file:
+* use the `Load` button in the main window (Image 1, A);
+* select the `File > Load` menu;
+* drag a file from the system file explorer on the **Pipeline Toolbar** (left panel of the main window).
+
+## Compatibility notes
 
 Currently, pyMINFLUX is compatible only with the default acquisition sequences included with the MINFLUX system. The internal dataframe is built by importing the MINFLUX variables from the following iterations:
 
@@ -32,26 +39,25 @@ Image 1: pyMINFLUX main window.
 
 <br>
 
-## Pipeline toolbar
+## Pipeline Toolbar
 
-The left part of the pyMINFLUX main window contains links and shortcuts to all the analysis tools in the suggested workflow order (**color unmixing**, followed by **fluorophore selection** and **filtering**).
+The **Pipeline Toolbar**, on the left part of the pyMINFLUX main window, contains links and shortcuts to all the analysis tools in the suggested workflow order (**color unmixing**, followed by **fluorophore selection** and **filtering**).
 
 <br>
 
 ## Data Plotter
 
-Upon loading, the Data Plotter displays the `(x, y)` positions of the localizations read from the file (a `z`-projection is displayed for 3D datasets). The size of the dots used to represent each of the localizations does not scale with the zoom factor (mouse wheel) so that localizations can be precisely observed at high resolution. The canvas can be moved by `LMB`-clicking and dragging.
+Upon loading, the **Data Plotter** displays the `(x, y)` positions of the localizations read from the file (a `z`-projection is displayed for 3D datasets). The size of the dots used to represent each of the localizations does not scale with the zoom factor (mouse wheel) so that localizations can be precisely observed at high resolution. The canvas can be moved by `LMB`-clicking and dragging.
 
-The Data Plotter view can be exported as an image (`RMB > Export...`). Additionally, distances can be measured between any two points on the canvas by `Ctrl+LMB` and dragging; and localizations can be selected either individually (`LMB` on individual dots) or with a selection box (`Shift+LMB` on Linux and Windows; `CMD+LMB` on macOS).
+The **Data Plotter** view can be exported as an image (`RMB > Export...`). Additionally, distances can be measured between any two points on the canvas by `Ctrl+LMB` and dragging; and localizations can be selected either individually (`LMB` on individual dots) or with a selection box (`Shift+LMB` on Linux and Windows; `CMD+LMB` on macOS).
 
-The toolbar under the Data Plotter includes the settings for color-coding the localizations (either by trace or fluorophore ID), the option to draw only the average localization for each trace ID, and the drop-down
-menus to select any MINFLUX variable (`tid`, `tim`, `x`, `y`, `z`, `efo`, `cfr`, `eco`, `dcr`, `dwell` time and the fluorophore ID `fluo`) to be plotted instead of the default `x` and `y`.
+The **toolbar** under the **Data Plotter** includes the settings for color-coding the localizations (either by trace or fluorophore ID), the option to draw only the average localization for each trace ID, and the drop-down menus to select any MINFLUX variable (`tid`, `tim`, `x`, `y`, `z`, `efo`, `cfr`, `eco`, `dcr`, `dwell` time and the fluorophore ID `fluo`) to be plotted instead of the default `x` and `y`.
 
 <br>
 
-## Dataframe inspector
+## Dataframe Inspector
 
-This panel allows for manual inspection of all MINFLUX variables for the localizations selected in the Data Plotter (either by clicking or with the selection box).
+The **Dataframe Inspector** allows for manual inspection of all MINFLUX variables for the localizations selected in the Data Plotter (either by clicking or with the selection box).
 
 <br>
 <br>
@@ -59,13 +65,9 @@ This panel allows for manual inspection of all MINFLUX variables for the localiz
 
 # Filtering tools
 
-> Implementation detail: internally, localizations that are removed from the various filters are not dropped from the dataframe; instead, they are just flagged as rejected. The **Reset** button quickly reverts the dataset to its original state by reverting the flag.
-
-<br>
-
 ## DCR unmixing
 
-The Unmixer can be accessed through the corresponding button in the pipeline toolbar (Image 1, B). It defaults to displaying a histogram with the distribution of `dcr` values in the dataset (the bin size is automatically calculated according to the data range, but it can also be manually adjusted in the **Histogram settings** tab).
+The **Unmixer** can be accessed through the corresponding button in the pipeline toolbar (Image 1, B) or from the `Analysis` menu. It defaults to displaying a histogram with the distribution of `dcr` values in the dataset (the bin size is automatically calculated according to the data range, but it can also be manually adjusted in the **Histogram settings** tab).
 
 ![2 1_UnmixerFull](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/aa5170b9-98ab-4031-8d56-1c8ecde4c9f0)
 <p align="center">
@@ -80,7 +82,7 @@ For two-color MINFLUX datasets, localizations can be assigned to a specific fluo
 <p align="center">
 Image 3: Automatic unmixing toolbar.
 </p>
-    
+
 2.  **Manual assignment**: the user enters a `dcr` threshold value to split the distribution; the **Preview** button highlights the resulting populations.
 
 ![2 3_UnmixerInset_Manual](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/399569d0-4bce-4f8c-b924-f8daa07a25e8)
@@ -88,27 +90,28 @@ Image 3: Automatic unmixing toolbar.
 Image 4: Manual unmixing toolbar.
 </p>
 
-Regardless of the method used, the **Assign** button assigns a specific fluorophore ID to each localization in the dataframe. The **Active color** drop-down menu in the pipeline toolbar (Image 1, C) can then be used to select the fluorophore that will be plotted in the main Plotter and that will be affected by the filtering tools. Additionally, color-coding by fluorophore ID can be used (via the drop-down menu in the Data Plotter toolbar).
+Please notice that after assignment, a post-processing step based on simple **majority vote** will make sure that all localization within individual traces have the same fluorophore ID. It can indeed happen that within a trace, a small number of localization with extreme `dcr` values are mis-labelled by either the automatic or the manual assignment, and this step can quickly take care of it.
+
+Regardless of the method used for classification, the **Assign** button assigns a specific fluorophore ID to each localization in the dataframe. The **Active color** drop-down menu in the pipeline toolbar (Image 1, C) can then be used to select the fluorophore that will be plotted in the main Plotter and that will be affected by the filtering tools. Additionally, color-coding by fluorophore ID can be used (via the drop-down menu in the Data Plotter toolbar).
 
 <br>
 
 ## Time Inspector
 
-The Time Inspector can be accessed through the corresponding button in the pipeline toolbar (Image 1, D). By default, it shows the number of localizations per minute over the course of the MINFLUX measurement. Alternatively, the average localization precision per minute (optionally weighted by its standard error) can be selected from the drop-down menu (Image 5, A).
+The **Time Inspector** can be accessed through the corresponding button in the pipeline toolbar (Image 1, D). By default, it shows the number of localizations per minute over the course of the MINFLUX measurement. Alternatively, the average localization precision per minute (optionally weighted by its standard error) can be selected from the drop-down menu (Image 5, A).
 
 ![3_TimeInspector](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/de9c47c5-a0a8-4404-8c27-08abddcd8b7a)
 <p align="center">
 Image 5: Time Inspector window.
 </p>
 
-The Time Inspector allows time-based cropping of the dataset, for instance to remove the initial minutes of the acquisition or an interval with poor sample stabilization. For this purpose, the ROI on the histogram can
-be resized and dragged, and the localizations included in it can be either kept or removed by clicking the corresponding button in the toolbar at the top (Image 5, B and C respectively).
+The Time Inspector allows time-based cropping of the dataset, for instance to remove the initial minutes of the acquisition or an interval with poor sample stabilization. For this purpose, the ROI on the histogram can be resized and dragged, and the localizations included in it can be either kept or removed by clicking the corresponding button in the toolbar at the top (Image 5, B and C respectively).
 
 <br>
 
 ## Analyzer
 
-The Analyzer can be accessed through the corresponding button in the pipeline toolbar (Image 1, E), it includes the `efo` and `cfr` profile for the active fluorophore (Image 6, A and B respectively), as well as the localization precision distribution for all axis (Image 6, C).
+The **Analyzer** can be accessed through the corresponding button in the pipeline toolbar (Image 1, E), it includes the `efo` and `cfr` profile for the active fluorophore (Image 6, A and B respectively), as well as the localization precision distribution for all axis (Image 6, C).
 
 ![4 1_AnalyzerFull](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/baf006d4-c97e-4fe2-afe6-6bac4e4e2ce1)
 <p align="center">
@@ -125,12 +128,12 @@ The `efo` distribution plot in the Analyzer allows for a quick assessment of whe
 <p align="center">
 Image 7: Efo automatic thresholding toolbar.
 </p>
-    
-2.  **Manual thresholding**: this can be done by manually indicating the values in the Pipeline Toolbar text boxes or by using the ROI in the Analyzer window (either dragging the ROI itself, or setting the ROI ranges via the `RMB` context menu).
+
+2.  **Manual thresholding**: this can be done by manually indicating the values in the **Pipeline Toolbar** text boxes or by using the ROI in the **Analyzer** window (either dragging the ROI itself, or setting the ROI ranges via the `RMB` context menu).
 
 ### CFR filtering
 
-The `cfr` distribution plot in the Analyzer allows for a quick assessment of the MINFLUX iterative process accuracy. Depending on the acquisition sequence used, `cfr` values are already being used as stop criteria during the measurement process. The threshold values used on the last iteration, however, are usually quite permissive, resulting in some low-quality localizations being included on the final dataset.
+The `cfr` distribution plot in the **Analyzer** allows for a quick assessment of the MINFLUX iterative process accuracy. Depending on the acquisition sequence used, `cfr` values are already being used as stop criteria during the measurement process. The threshold values used on the last iteration, however, are usually quite permissive, resulting in some low-quality localizations being included on the final dataset.
 Two approaches can be used again to approach `cfr` filtering:
 
 1.  **Automatic thresholding**: for this, the `cfr` measurements are expected to be approximately normally distributed. The (lower and/or upper) cutoff values are defined as the user-specified number of robust standard deviations (the mean absolute deviation divided by 0.67449) away from the median.
@@ -139,8 +142,8 @@ Two approaches can be used again to approach `cfr` filtering:
 <p align="center">
 Image 8: Cfr automatic thresholding toolbar.
 </p>
-    
-2.  **Manual thresholding**: this can be done by manually indicating the values in the Pipeline Toolbar text boxes or by using the ROI in the Analyzer window (either dragging the ROI itself, or setting the ROI ranges on the `RMB` context menu).
+
+2.  **Manual thresholding**: this can be done by manually indicating the values in the **Pipeline Toolbar** text boxes or by using the ROI in the **Analyzer** window (either dragging the ROI itself, or setting the ROI ranges on the `RMB` context menu).
 
 ### Localization precision calculation
 
@@ -157,12 +160,46 @@ This metric is updated in real time, reflecting the changes on the dataset upon 
 
 > Please note that in case of 2D acquisition, the `z` axis is ignored.
 
+## Trace Stats Viewer
+
+Several statistics are reported per trace. They can be visualized in the **Trace Stats Viewer** and exported to `.csv` file from the `File > Export trace stats` menu. The calculated values are:
+
+`tid`: trace ID.
+
+`n`: number of localizations in this trace.
+
+`mx`, `my`, `mz`: average `x`, `y` and `z` localization coordinates of the trace.
+
+`sx`, `sy`, `sz`: localization precision as the standard deviation of the `x`, `y`, and `z` coordinates (normalized by `n` - 1).
+
+`sxy`: combined, lateral localization precision, calculated as $\sqrt{\textrm{sx}^{2} + \textrm{sy}^{2}}$.
+
+`exy`: standard error of the lateral localization precision, calculated as $\frac{\textrm{sxy}}{\sqrt{n}}$.
+
+`rms_xy`: lateral root-mean square of the localization precision, calculated as $\sqrt{\frac{\textrm{sx}^{2} + \textrm{sy}^{2}}{2}}$.
+
+`ez`: standard error of the vertical localization precision, calculated as $\frac{\textrm{sz}}{\sqrt{n}}$.
+
+`fluo`: fluorophore ID associated to the trace.
+
+## Trace Length Viewer
+
+The **Trace Length Viewer** shows the distribution of trace lengths found in the dataset. The median trace length is also reported and allows for quick comparisons between experiments.
+
+## Fourier-ring correlation analysis
+
+pyMINFLUX implements **Fourier Ring Correlation analysis** (as described in Ostersehlt, L.M., Jans, D.C., Wittek, A. et al. DNA-PAINT MINFLUX nanoscopy. Nat Methods 19, 1072-1075 (2022). https://doi.org/10.1038/s41592-022-01577-1) in the **FRC Analyzer**. You can start the **FRC Analyzer** from the `Analysis` menu.
+
+The FCR Analyzer allows to study the evolution of the signal resolution over time, and gives an idea of when it makes sense to stop acquiring new data.
+
 <br>
 <br>
 
-# Data export
+# Saving and exporting data
 
-The filtered dataset can be exported in the **NumPy** (`*.npy`) or **comma-separated value** (`*.csv`) formats with the **Export** button in the Pipeline Toolbar. Please notice that localizations that were filtered out will be physically discarded in the exported files.
+Data and associated settings can be saved to the native pyMINFLUX `.pmx` file format. Alternatively, the filtered dataset can be exported as a **comma-separated value** (`*.csv`) format with the **Export** button in the **Pipeline Toolbar** of the `File > Export data` menu. Please notice that localizations that were filtered out will be physically discarded in the saved and exported files.
+
+In addition, `File > Export trace stats` exports a series of additional, per-trace measurements and statistics (the same values that can be visualized in the **Trace Stats Viewer**).
 
 <br>
 <br>
@@ -181,20 +218,22 @@ The **Options** window allows to customize several aspects of the software:
 1.  **Minimum number of trace localizations** allows to select the minimum number of localizations within a trace to be considered for plotting and precision calculation. This is applied upon loading and after each filtering step (that it, if the length of a trace falls under the threshold after any filtering step, it will be dropped).
 
 2.  **z scaling factor** to compensate for the refractive index mismatch between the coverglass and the sample.
-   
-3.  **Bin size** to be used for `efo` distribution plotting on the Analyzer (it defaults to 1 kHz)
+  
+3.  **EFO bin size (Hz)** to be used for `efo` distribution plotting on the Analyzer (it defaults to 1 kHz)
 
-4.  **Expected default frequency for single emitters** to be used for automated `efo` threshold selection.
-    
-5.  **Default plot range** for `efo`, `cfr` and the localization precision histograms in the Analyzer.
-    
-6.  Whether to **use the `eco` value as weighting factor** during the calculation of the average localization position for each trace ID.
+4.  **EFO expected frequency for single emitters (Hz)** to be used for automated `efo` threshold selection.
+  
+5.  **EFO/CFR default plot range** for `efo`, `cfr` and **Localization precision default plot range** for the histograms in the Analyzer.
+  
+6.  Whether to **use relative `eco` count as weighting factor** during the calculation of the average localization position for each trace ID.
 
 7.  **Resolution** (in dots per inch) for the all plots when exported as .png images.
 
+8. Whether to **show the console at application start**.
+
+All options are accompanied by a `?` button for quick help.
+
+Settings can be **set as the new default values** that will be **applied to each new `.npy` or `.mat` file when imported!** `.pmx` file will use the settings that are stored in the `.pmx` file itself.
+
 <br>
 <br>
-
-# Known issues
-
--   The macOS application may crash when closing the 3D plotter. We are investigating the issue. In general,  however, since packaging Python apps into macOS app bundles is a notoriously brittle process, we recommend to [install pyMINFLUX via `conda` and `pip`](https://github.com/bsse-scf/pyMINFLUX#pip).
