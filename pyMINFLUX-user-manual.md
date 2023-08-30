@@ -51,6 +51,12 @@ The **Data Plotter** view can be exported as an image (`RMB > Export...`). Addit
 
 The **toolbar** under the **Data Plotter** includes the settings for color-coding the localizations (either by trace or fluorophore ID), the option to draw only the average localization for each trace ID, and the drop-down menus to select any MINFLUX variable (`tid`, `tim`, `x`, `y`, `z`, `efo`, `cfr`, `eco`, `dcr`, `dwell` time and the fluorophore ID `fluo`) to be plotted instead of the default `x` and `y`.
 
+### 3D Data Viewer
+
+For 3D data visualization, pyMINFLUX offers a [ParaView](https://www.paraview.org/) plug-in (the Data Plotter is 2D only). You can download it from [here](https://raw.githubusercontent.com/bsse-scf/pyMINFLUX/master/paraview_plugins/pyminflux_reader.py). To install it, select `Manage Plugins...` from ParaView's `Tools` menu, click on `Load New...` and select the file you just downloaded. Then expand the newly added `pyminflux_reader` plugin by clicking on the triangle next to it and check `Auto Load`. From now on, the plug-in will be automatically loaded when ParaView starts. 
+
+To use the plug-in, open a `.pmx` file saved from pyMINFLUX.
+
 <br>
 
 ## Dataframe Inspector
