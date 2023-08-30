@@ -15,6 +15,8 @@ To open a file:
 * select the `File > Load` menu;
 * drag a file from the system file explorer on the **Pipeline Toolbar** (left panel of the main window).
 
+> The `Reset` button (Image 1, B) will revert back all filtering steps to their original state.
+
 ## Compatibility notes
 
 Currently, pyMINFLUX is compatible only with the default acquisition sequences included with the MINFLUX system. The internal dataframe is built by importing the MINFLUX variables from the following iterations:
@@ -172,7 +174,7 @@ This metric is updated in real time, reflecting the changes on the dataset upon 
 
 ## Trace Stats Viewer
 
-Several statistics are reported per trace. They can be visualized in the **Trace Stats Viewer** and exported to `.csv` file from the `File > Export trace stats` menu. The calculated values are:
+Several statistics are reported per trace (`Analysis > Trace Stats Viewer`). They can be visualized in the **Trace Stats Viewer** and exported to `.csv` file from the `File > Export trace stats` menu. The calculated values are:
 
 `tid`: trace ID.
 
@@ -194,11 +196,11 @@ Several statistics are reported per trace. They can be visualized in the **Trace
 
 ## Trace Length Viewer
 
-The **Trace Length Viewer** shows the distribution of trace lengths found in the dataset. The median trace length is also reported and allows for quick comparisons between experiments.
+The **Trace Length Viewer** (`Analysis > Trace Length Viewer`) shows the distribution of trace lengths found in the dataset. The median trace length is also reported and allows for quick comparisons between experiments.
 
 ## Fourier-ring correlation analysis
 
-pyMINFLUX implements **Fourier Ring Correlation analysis** (as described in Ostersehlt, L.M., Jans, D.C., Wittek, A. et al. DNA-PAINT MINFLUX nanoscopy. Nat Methods 19, 1072-1075 (2022). https://doi.org/10.1038/s41592-022-01577-1) in the **FRC Analyzer**. You can start the **FRC Analyzer** from the `Analysis` menu.
+pyMINFLUX implements **Fourier Ring Correlation analysis** (`Analysis > FRC Analyzer`) (as described in Ostersehlt, L.M., Jans, D.C., Wittek, A. et al. DNA-PAINT MINFLUX nanoscopy. Nat Methods 19, 1072-1075 (2022). https://doi.org/10.1038/s41592-022-01577-1) in the **FRC Analyzer**. You can start the **FRC Analyzer** from the `Analysis` menu.
 
 The FCR Analyzer allows to study the evolution of the signal resolution over time, and gives an idea of when it makes sense to stop acquiring new data.
 
