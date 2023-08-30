@@ -1,8 +1,6 @@
 # Notation
 
-`LMB`: Left mouse button
-
-`RMB`: Right mouse button
+`LMB`: Left mouse button: `RMB`: Right mouse button
 
 <br>
 <br>
