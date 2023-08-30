@@ -30,7 +30,7 @@ Currently, pyMINFLUX is compatible only with the default acquisition sequences i
 
 # pyMINFLUX main window
 
-![1_MainWindow](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/5e6a2735-7f71-4ad5-8eb9-4f17cbc1a7e6)
+![1_MainWindow](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/7377a349-59ee-4517-9079-338a2e68db71)
 <p align="center">
 Image 1: pyMINFLUX main window.
 </p>
@@ -53,7 +53,13 @@ The **toolbar** under the **Data Plotter** includes the settings for color-codin
 
 ### 3D Data Viewer
 
-For 3D data visualization, pyMINFLUX offers a [ParaView](https://www.paraview.org/) plug-in (the Data Plotter is 2D only). You can download it from [here](https://raw.githubusercontent.com/bsse-scf/pyMINFLUX/master/paraview_plugins/pyminflux_reader.py). To install it, select `Manage Plugins...` from ParaView's `Tools` menu, click on `Load New...` and select the file you just downloaded. Then expand the newly added `pyminflux_reader` plugin by clicking on the triangle next to it and check `Auto Load`. From now on, the plug-in will be automatically loaded when ParaView starts. 
+For 3D data visualization, pyMINFLUX offers a [ParaView](https://www.paraview.org/) plug-in (the Data Plotter is 2D only). You can download it from [here](https://raw.githubusercontent.com/bsse-scf/pyMINFLUX/master/paraview_plugins/pyminflux_reader.py). To install it, select `Manage Plugins...` from ParaView's `Tools` menu, click on `Load New...` (Image 2, A) and select the file you just downloaded. Then expand the newly added `pyminflux_reader` plugin by clicking on the triangle next to it and check `Auto Load` (Image 2, B). From now on, the plug-in will be automatically loaded when ParaView starts.
+
+![2_ParaviewPlugin](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/2aba911a-84ef-4c54-a304-9815fd6eeff4)
+<p align="center">
+Image 2: Paraview plugin installation.
+</p>
+
 
 To use the plug-in, open a `.pmx` file saved from pyMINFLUX.
 
@@ -71,11 +77,11 @@ The **Dataframe Inspector** allows for manual inspection of all MINFLUX variable
 
 ## DCR unmixing
 
-The **Unmixer** can be accessed through the corresponding button in the pipeline toolbar (Image 1, B) or from the `Analysis` menu. It defaults to displaying a histogram with the distribution of `dcr` values in the dataset (the bin size is automatically calculated according to the data range, but it can also be manually adjusted in the **Histogram settings** tab).
+The **Unmixer** can be accessed through the corresponding button in the pipeline toolbar (Image 1, C) or from the `Analysis` menu. It defaults to displaying a histogram with the distribution of `dcr` values in the dataset (the bin size is automatically calculated according to the data range, but it can also be manually adjusted in the **Histogram settings** tab).
 
-![2 1_UnmixerFull](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/aa5170b9-98ab-4031-8d56-1c8ecde4c9f0)
+![3_UnmixerFull](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/8afaf9ee-f6f9-450a-bc31-2a2dfdcfe8e2)
 <p align="center">
-Image 2: Unmixer window.
+Image 3: Unmixer window.
 </p>
 
 For two-color MINFLUX datasets, localizations can be assigned to a specific fluorophore species based on its `dcr` value in two ways:
@@ -84,42 +90,42 @@ For two-color MINFLUX datasets, localizations can be assigned to a specific fluo
 
 ![2 2_UnmixerInset_Auto](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/280e1177-0250-47d0-b9dc-aea086ddde18)
 <p align="center">
-Image 3: Automatic unmixing toolbar.
+Image 4: Automatic unmixing toolbar.
 </p>
 
 2.  **Manual assignment**: the user enters a `dcr` threshold value to split the distribution; the **Preview** button highlights the resulting populations.
 
 ![2 3_UnmixerInset_Manual](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/399569d0-4bce-4f8c-b924-f8daa07a25e8)
 <p align="center">
-Image 4: Manual unmixing toolbar.
+Image 5: Manual unmixing toolbar.
 </p>
 
 Please notice that after assignment, a post-processing step based on simple **majority vote** will make sure that all localization within individual traces have the same fluorophore ID. It can indeed happen that within a trace, a small number of localization with extreme `dcr` values are mis-labelled by either the automatic or the manual assignment, and this step can quickly take care of it.
 
-Regardless of the method used for classification, the **Assign** button assigns a specific fluorophore ID to each localization in the dataframe. The **Active color** drop-down menu in the pipeline toolbar (Image 1, C) can then be used to select the fluorophore that will be plotted in the main Plotter and that will be affected by the filtering tools. Additionally, color-coding by fluorophore ID can be used (via the drop-down menu in the Data Plotter toolbar).
+Regardless of the method used for classification, the **Assign** button assigns a specific fluorophore ID to each localization in the dataframe. The **Active color** drop-down menu in the pipeline toolbar (Image 1, D) can then be used to select the fluorophore that will be plotted in the main Plotter and that will be affected by the filtering tools. Additionally, color-coding by fluorophore ID can be used (via the drop-down menu in the Data Plotter toolbar).
 
 <br>
 
 ## Time Inspector
 
-The **Time Inspector** can be accessed through the corresponding button in the pipeline toolbar (Image 1, D). By default, it shows the number of localizations per minute over the course of the MINFLUX measurement. Alternatively, the average localization precision per minute (optionally weighted by its standard error) can be selected from the drop-down menu (Image 5, A).
+The **Time Inspector** can be accessed through the corresponding button in the pipeline toolbar (Image 1, E). By default, it shows the number of localizations per minute over the course of the MINFLUX measurement. Alternatively, the average localization precision per minute (optionally weighted by its standard error) can be selected from the drop-down menu (Image 6, A).
 
 ![3_TimeInspector](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/de9c47c5-a0a8-4404-8c27-08abddcd8b7a)
 <p align="center">
-Image 5: Time Inspector window.
+Image 6: Time Inspector window.
 </p>
 
-The Time Inspector allows time-based cropping of the dataset, for instance to remove the initial minutes of the acquisition or an interval with poor sample stabilization. For this purpose, the ROI on the histogram can be resized and dragged, and the localizations included in it can be either kept or removed by clicking the corresponding button in the toolbar at the top (Image 5, B and C respectively).
+The Time Inspector allows time-based cropping of the dataset, for instance to remove the initial minutes of the acquisition or an interval with poor sample stabilization. For this purpose, the ROI on the histogram can be resized and dragged, and the localizations included in it can be either kept or removed by clicking the corresponding button in the toolbar at the top (Image 6, B and C respectively).
 
 <br>
 
 ## Analyzer
 
-The **Analyzer** can be accessed through the corresponding button in the pipeline toolbar (Image 1, E), it includes the `efo` and `cfr` profile for the active fluorophore (Image 6, A and B respectively), as well as the localization precision distribution for all axis (Image 6, C).
+The **Analyzer** can be accessed through the corresponding button in the pipeline toolbar (Image 1, F), it includes the `efo` and `cfr` profile for the active fluorophore (Image 7, A and B respectively), as well as the localization precision distribution for all axis (Image 7, C).
 
-![4 1_AnalyzerFull](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/baf006d4-c97e-4fe2-afe6-6bac4e4e2ce1)
+![7_AnalyzerFull](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/af06b445-aef2-483c-9e4b-f82110b37b81)
 <p align="center">
-Image 6: Analyzer window.
+Image 7: Analyzer window.
 </p>
 
 ### EFO filtering
@@ -130,7 +136,7 @@ The `efo` distribution plot in the Analyzer allows for a quick assessment of whe
 
 ![4 2_AnalyzerInset_efo](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/086c8146-5a7f-4a4a-8792-b000dca6deac)
 <p align="center">
-Image 7: Efo automatic thresholding toolbar.
+Image 8: Efo automatic thresholding toolbar.
 </p>
 
 2.  **Manual thresholding**: this can be done by manually indicating the values in the **Pipeline Toolbar** text boxes or by using the ROI in the **Analyzer** window (either dragging the ROI itself, or setting the ROI ranges via the `RMB` context menu).
@@ -144,7 +150,7 @@ Two approaches can be used again to approach `cfr` filtering:
 
 ![4 3_AnalyzerInset_cfr](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/c6179bbc-889e-42c1-ab54-669ea710fffd)
 <p align="center">
-Image 8: Cfr automatic thresholding toolbar.
+Image 9: Cfr automatic thresholding toolbar.
 </p>
 
 2.  **Manual thresholding**: this can be done by manually indicating the values in the **Pipeline Toolbar** text boxes or by using the ROI in the **Analyzer** window (either dragging the ROI itself, or setting the ROI ranges on the `RMB` context menu).
