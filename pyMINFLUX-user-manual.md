@@ -174,7 +174,7 @@ This metric is updated in real time, reflecting the changes on the dataset upon 
 
 ## Trace Stats Viewer
 
-Several statistics are reported per trace (`Analysis > Trace Stats Viewer`). They can be visualized in the **Trace Stats Viewer** and exported to `.csv` file from the `File > Export trace stats` menu. The calculated values are:
+Several statistics are reported per trace (`Analysis > Trace Stats Viewer`). They can be visualized in the **Trace Stats Viewer** and exported to `.csv` file from the `File > Export trace stats` menu. The reported/calculated values are:
 
 `tid`: trace ID.
 
@@ -198,11 +198,19 @@ Several statistics are reported per trace (`Analysis > Trace Stats Viewer`). The
 
 The **Trace Length Viewer** (`Analysis > Trace Length Viewer`) shows the distribution of trace lengths found in the dataset. The median trace length is also reported and allows for quick comparisons between experiments.
 
-## Fourier-ring correlation analysis
+## Fourier Ring Correlation analysis
 
 pyMINFLUX implements **Fourier Ring Correlation analysis** (`Analysis > FRC Analyzer`) (as described in Ostersehlt, L.M., Jans, D.C., Wittek, A. et al. DNA-PAINT MINFLUX nanoscopy. Nat Methods 19, 1072-1075 (2022). https://doi.org/10.1038/s41592-022-01577-1) in the **FRC Analyzer**. You can start the **FRC Analyzer** from the `Analysis` menu.
 
 The FCR Analyzer allows to study the evolution of the signal resolution over time, and gives an idea of when it makes sense to stop acquiring new data.
+
+The parameters are:
+* **Spatial (xy) resolution (nm)**: the pixel size of the images to be correlated. Each localization is randomly assigned to one of two synthetic images with a 50% probability and binned into virtual pixels of the specified size (default is 4 nm). The created images are then correlated in Fourier space and the concentric frequency distribution is analyzed to extract the (average) resolution of the signal.
+* **Endpoint estimation**: check to calculate the resolution of the entire dataset. Otherwise, a temporal analysis is performed.
+* **Temporal resolution (s)**: temporal bin size to consider. The entire acquisition is broken down into bins of the specified duration, and the resolution is estimated for the cumulative distribution of the time intervals ([0; $t_1$], [0; $t_2$], ..., [0, $t_N$]): this allows to estimate the evolution of the signal resolution over time. In many cases, the resolution is expected to reach a plateau after a while. The calculation for [0; $t_N$] corresponds to the endpoint estimation. Notice that the values will slightly change with every run because of the random assignment of localizations to the two images.
+* **Number of repeats**: number of repetitions of the FRC calculation for each of the bins [0; $t_i$].
+
+The plot shows the mean resolution +/- standard error for each of the bins.
 
 <br>
 <br>
