@@ -55,7 +55,7 @@ The **toolbar** under the **Data Plotter** includes the settings for color-codin
 
 ### 3D Data Viewer
 
-For 3D data visualization, pyMINFLUX offers a [ParaView](https://www.paraview.org/) plug-in (the Data Plotter is 2D only). You can download it from [here](https://raw.githubusercontent.com/bsse-scf/pyMINFLUX/master/paraview_plugins/pyminflux_reader.py) (right-click and select `Save link as...`). To install it, select `Manage Plugins...` from ParaView's `Tools` menu, click on `Load New...` (Image 2, A) and select the file you just downloaded. Then expand the newly added `pyminflux_reader` plugin by clicking on the triangle next to it and check `Auto Load` (Image 2, B). From now on, the plug-in will be automatically loaded when ParaView starts.
+For 3D data visualization, pyMINFLUX offers a [ParaView](https://www.paraview.org/) plug-in (the Data Plotter is 2D only). You can download it as a zip archive from [here](https://github.com/bsse-scf/pyMINFLUX/releases/latest/download/pyminflux_reader.zip). Extract the zip file to your favorite location (in a multi-user environment, make sure that this location can be reached by ParaView for all users). To install it, select `Manage Plugins...` from ParaView's `Tools` menu, click on `Load New...` (Image 2, A) and select the file you just downloaded. Then expand the newly added `pyminflux_reader` plugin by clicking on the triangle next to it and check `Auto Load` (Image 2, B). From now on, the plug-in will be automatically loaded when ParaView starts.
 
 ![2_ParaviewPlugin](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/2aba911a-84ef-4c54-a304-9815fd6eeff4)
 <p align="center">
