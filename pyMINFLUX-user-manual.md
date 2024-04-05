@@ -47,6 +47,8 @@ In both cases, the source iteration for the `cfr` and all the other metrics is h
 
 > For certain MINFLUX sequences and Importer settings, there is a possibility that `cfr` values are imported from a non-relocalised iteration. In this case, only the first localisation for a given `tid` will have a valid `cfr` value.
 
+> If a minimum number of localisations per trace larger than 1 is defined in the **Options** panel (see Global settings section), no data will be displayed on the **Data Plotter** if a non-relocalized iteration is selected as data source.  
+
 In addition, the **Importer** window allows to specify whether the dataset is the result of a tracking experiment (`Tracking dataset` checkbox, see **Tracking support** section) and the dwell time for the selected iteration (in ms, this is used to calculate the number of dwell cycles used for a measurement). 
 
 <br>
@@ -271,6 +273,19 @@ The parameters are:
 * **Number of repeats**: number of repetitions of the FRC calculation for each of the bins [0; $t_i$].
 
 The plot shows the mean resolution +/- standard error for each of the bins.
+
+<br>
+<br>
+
+# Tracking support
+
+Starting with Version 0.4.0, pyMINFLUX offers initial support for single-molecule tracking experiments. Once a tracking dataset is identified as such through the checkbox on the **Importer**, the following changes apply:
+
+1. Subsequent localisations within a trace (same `tid`) will be connected by a line on the **Data Plotter**.
+2. Localisation precision histograms on the **Analyzer** are substituted by the following tracking-specific metrics:
+* Time resolution
+* Average speed per trace
+* Total distance covered per trace
 
 <br>
 <br>
