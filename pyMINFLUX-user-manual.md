@@ -17,7 +17,7 @@ To open a file:
 
 > The `Reset` button (Image 2, B) will revert back all filtering steps to their original state.
 
-## Importer window
+## Importer
 
 Once a file has been loaded, pyMINFLUX will analyse the structure of the dataset and display the following metrics on the **Importer** window (Image 1):
 
@@ -295,6 +295,8 @@ Starting with Version 0.4.0, pyMINFLUX offers initial support for single-molecul
 # Saving and exporting data
 
 Data and associated settings can be saved to the native pyMINFLUX `.pmx` file format. Alternatively, the filtered dataset can be exported as a **comma-separated value** (`*.csv`) format with the **Export** button in the **Pipeline Toolbar** of the `File > Export data` menu. Please notice that localizations that were filtered out will be physically discarded in the saved and exported files.
+
+> Only datasets imported through the Pick last valid iteration option in the **Importer** can be saved. This ensures that `.pmx` files will always contain values read from the last available iteration. The export option however, is always available regardless of the Importer settings.
 
 In addition, `File > Export trace stats` exports a series of additional, per-trace measurements and statistics (the same values that can be visualized in the **Trace Stats Viewer**).
 
