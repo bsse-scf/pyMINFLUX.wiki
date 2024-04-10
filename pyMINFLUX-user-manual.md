@@ -83,11 +83,13 @@ For 3D data visualization, pyMINFLUX offers a [ParaView](https://www.paraview.or
 
 ![2_ParaviewPlugin](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/2aba911a-84ef-4c54-a304-9815fd6eeff4)
 <p align="center">
-Image 3: Paraview plugin installation.
+Image 3: ParaView plugin installation.
 </p>
 
 
 To use the plug-in, open a `.pmx` file saved from pyMINFLUX.
+
+> `.pmx` files created by pyMINFLUX 0.4.0 need a new version of the ParaView plugin: please upgrade from the link above.
 
 <br>
 
