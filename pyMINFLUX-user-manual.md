@@ -1,5 +1,3 @@
-> :warning: **Still needs to be updated for version 0.4.1.**
-
 # Notation
 
 `LMB`: Left mouse button: `RMB`: Right mouse button
@@ -31,7 +29,7 @@ The outcome will depend on the nature of the loaded dataset, and will reflect so
 
 <br>
 
-![Image 1 - Importer](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/d9156026-dd0b-4654-8115-0fe77244834d)
+![Image 1 - Importer](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/ec14b05e-4029-4587-884f-a5d035710389)
 <p align="center">
 Image 1: Importer window.
 </p>
@@ -58,7 +56,7 @@ In addition, the **Importer** window allows to specify whether the dataset is th
 
 # pyMINFLUX main window
 
-![Image 2 - Main window](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/78d31d5c-36e8-42cb-93a8-2de0b5fb57a0)
+![Image 2 - Main window](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/b50a13c4-e690-49a4-9836-4c48164fea68)
 <p align="center">
 Image 2: pyMINFLUX main window.
 </p>
@@ -91,7 +89,7 @@ Image 3: ParaView plugin installation.
 
 To use the plug-in, open a `.pmx` file saved from pyMINFLUX.
 
-> `.pmx` files created by pyMINFLUX 0.4.0 need a new version of the ParaView plugin: please upgrade from the link above.
+> `.pmx` files created by pyMINFLUX 0.4.1 need a new version of the ParaView plugin: please upgrade from the link above.
 
 <br>
 
@@ -133,6 +131,8 @@ Image 6: Manual unmixing toolbar.
 Please notice that after assignment, a post-processing step based on simple **majority vote** will make sure that all localization within individual traces have the same fluorophore ID. It can indeed happen that within a trace, a small number of localization with extreme `dcr` values are mis-labelled by either the automatic or the manual assignment, and this step can quickly take care of it.
 
 Regardless of the method used for classification, the **Assign** button assigns a specific fluorophore ID to each localization in the dataframe. The **Active color** drop-down menu in the pipeline toolbar (Image 2, D) can then be used to select the fluorophore that will be plotted in the main Plotter and that will be affected by the filtering tools. Additionally, color-coding by fluorophore ID can be used (via the drop-down menu in the Data Plotter toolbar).
+
+> For specially challenging datasets, it is possible to use the spectral information from all relocalised iterations in the unmixing process. By activating the **Pool DCR values (ECO-weighted)** checkbox on the **Importer** window (Image 1), `dcr` is not directly read from the selected iteration, but calculated as the weighted average (by `eco`) of all relocalised iterations in the sequence. This way, fluctuations in the `dcr` value are averaged out, resulting in better separated peaks in the **Unmixer**.
 
 <br>
 
