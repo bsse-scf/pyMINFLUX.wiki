@@ -73,7 +73,7 @@ The **Pipeline Toolbar**, on the left part of the pyMINFLUX main window, contain
 
 Upon loading, the **Data Plotter** displays the `(x, y)` positions of the localizations read from the file (a `z`-projection is displayed for 3D datasets). The size of the dots used to represent each of the localizations does not scale with the zoom factor (mouse wheel) so that localizations can be precisely observed at high resolution. The canvas can be moved by `LMB`-clicking and dragging. A **scale bar** can be found on the lower-left corner of the **Data Plotter**, its size can be customised  via `RMB > Set scale bar size`.
 
-The **Data Plotter** view and LUT legend can be exported as images (`RMB > Export...`). Additionally, distances can be measured between any two points on the canvas (`Ctrl+LMB` and dragging on Linux and Windows; `CMD+LMB` and dragging on macOS); and localizations can be selected either individually (`LMB` on individual dots) or with a selection box `Shift+LMB`.
+The **Data Plotter** view and LUT legend can be exported as images (`RMB > Export...`). Additionally, distances can be measured between any two points on the canvas (`Ctrl+LMB` and dragging on Linux and Windows; `CMD+LMB` and dragging on macOS); and localizations can be selected either individually (`LMB` on individual dots) or with a selection box (`Shift+LMB`).
 
 Since version 0.5.0, it is possible to underlay a confocal image to the MINFLUX dataset in the **Data Plotter**. Abberior iMSPECTOR .msr files can be used as source for the images (`RMB > Add confocal image`). Once loaded, the images present within the file are listed, together with the relevant metadata for their identification. Underlay can be replaced (`RMB > Replace confocal image`) or removed entirely (`RMB > Remove confocal image`).
 
@@ -81,13 +81,13 @@ The **toolbar** under the **Data Plotter** includes the settings for color-codin
 
 ### 3D Data Viewer
 
-Since version 0.5.0, pyMINFLUX offers a built-in viewer for 3D data visualization. Once the 3D checkbox on the **toolbar** has been activated, a new drop-down menu with the rendering options (orthogonal or 45 degree perspective) will appear. Dataset can be rotated by `LMB`-clicking and dragging, centre of rotation can be moved by Shift+`LMB`-clicking and dragging, and zoom is controlled by the mouse wheel. As for 2D datasets, the image can be exported (`RMB > Export...`)
+Since version 0.5.0, pyMINFLUX offers a built-in viewer for 3D data visualization. Once the 3D checkbox on the **toolbar** has been activated, a new drop-down menu with the rendering options (orthogonal or 45 degree perspective) will appear. Zoom is controlled by the mouse wheel, dataset can be rotated by `LMB`-clicking and dragging and centre of rotation can be moved by Shift+`LMB`-clicking and dragging. As for 2D datasets, the resulting image can be exported (`RMB > Export...`)
 
-For additional 3D data visualization options, such as the creation of movies, pyMINFLUX offers a [ParaView](https://www.paraview.org/) plug-in. You can download it as a zip archive from [here](https://github.com/bsse-scf/pyMINFLUX/releases/latest/download/pyminflux_reader.zip). Extract the zip file to your favorite location (in a multi-user environment, make sure that this location can be reached by ParaView for all users). To install it, select `Manage Plugins...` from ParaView's `Tools` menu, click on `Load New...` (Image 3, A) and select the `pyminflux_reader.py` file you just downloaded and extracted. Then expand the newly added `pyminflux_reader` plugin by clicking on the triangle next to it and check `Auto Load` (Image 3, B). From now on, the plug-in will be automatically loaded when ParaView starts.
+For additional 3D data visualization options, such as the creation of movies, pyMINFLUX offers a [ParaView](https://www.paraview.org/) plug-in. You can download it as a zip archive from [here](https://github.com/bsse-scf/pyMINFLUX/releases/latest/download/pyminflux_reader.zip). Extract the zip file to your favorite location (in a multi-user environment, make sure that this location can be reached by ParaView for all users). To install it, select `Manage Plugins...` from ParaView's `Tools` menu, click on `Load New...` (Image 5, A) and select the `pyminflux_reader.py` file you just downloaded and extracted. Then expand the newly added `pyminflux_reader` plugin by clicking on the triangle next to it and check `Auto Load` (Image 5, B). From now on, the plug-in will be automatically loaded when ParaView starts.
 
 ![2_ParaviewPlugin](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/2aba911a-84ef-4c54-a304-9815fd6eeff4)
 <p align="center">
-Image 3: ParaView plugin installation.
+Image 5: ParaView plugin installation.
 </p>
 
 
@@ -113,7 +113,7 @@ The **Unmixer** can be accessed through the corresponding button in the pipeline
 
 ![Image 4 - Unmixer](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/2af94c64-1aea-47ff-bd52-831185da4d42)
 <p align="center">
-Image 4: Unmixer window.
+Image 6: Unmixer window.
 </p>
 
 For two-color MINFLUX datasets, localizations can be assigned to a specific fluorophore species based on its `dcr` value in two ways:
@@ -122,14 +122,14 @@ For two-color MINFLUX datasets, localizations can be assigned to a specific fluo
 
 ![2 2_UnmixerInset_Auto](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/280e1177-0250-47d0-b9dc-aea086ddde18)
 <p align="center">
-Image 5: Automatic unmixing toolbar.
+Image 7: Automatic unmixing toolbar.
 </p>
 
 2.  **Manual assignment**: the user enters a `dcr` threshold value to split the distribution; the **Preview** button highlights the resulting populations.
 
 ![2 3_UnmixerInset_Manual](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/399569d0-4bce-4f8c-b924-f8daa07a25e8)
 <p align="center">
-Image 6: Manual unmixing toolbar.
+Image 8: Manual unmixing toolbar.
 </p>
 
 Please notice that after assignment, a post-processing step based on simple **majority vote** will make sure that all localization within individual traces have the same fluorophore ID. It can indeed happen that within a trace, a small number of localization with extreme `dcr` values are mis-labelled by either the automatic or the manual assignment, and this step can quickly take care of it.
@@ -142,24 +142,24 @@ Regardless of the method used for classification, the **Assign** button assigns 
 
 ## Time Inspector
 
-The **Time Inspector** can be accessed through the corresponding button in the pipeline toolbar (Image 2, E). By default, it shows the number of localizations per minute over the course of the MINFLUX measurement. Alternatively, the average localization precision per minute (optionally weighted by its standard error) can be selected from the drop-down menu (Image 7, A).
+The **Time Inspector** can be accessed through the corresponding button in the pipeline toolbar (Image 2, E). By default, it shows the number of localizations per minute over the course of the MINFLUX measurement. Alternatively, the average localization precision per minute (optionally weighted by its standard error) can be selected from the drop-down menu (Image 9, A).
 
 ![Image 7 - Time inspector](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/c073fe8c-1f7f-437b-88d6-d405dd78891f)
 <p align="center">
-Image 7: Time Inspector window.
+Image 9: Time Inspector window.
 </p>
 
-The Time Inspector allows time-based cropping of the dataset, for instance to remove the initial minutes of the acquisition or an interval with poor sample stabilization. For this purpose, the ROI on the histogram can either be resized and dragged or specified via `RMB > Set range`. The localizations included in it can be either kept or removed by clicking the corresponding button in the toolbar at the top (Image 7, B and C respectively).
+The Time Inspector allows time-based cropping of the dataset, for instance to remove the initial minutes of the acquisition or an interval with poor sample stabilization. For this purpose, the ROI on the histogram can either be resized and dragged or specified via `RMB > Set range`. The localizations included in it can be either kept or removed by clicking the corresponding button in the toolbar at the top (Image 9, B and C respectively).
 
 <br>
 
 ## Analyzer
 
-The **Analyzer** can be accessed through the corresponding button in the pipeline toolbar (Image 2, F), it includes the `efo` and `cfr` profile for the active fluorophore (Image 8, A and B respectively), its trace length distribution (Image 8, C), as well as the localization precision distribution for all axis (Image 8, D).
+The **Analyzer** can be accessed through the corresponding button in the pipeline toolbar (Image 2, F), it includes the `efo` and `cfr` profile for the active fluorophore (Image 10, A and B respectively), its trace length distribution (Image 10, C), as well as the localization precision distribution for all axis (Image 10, D).
 
 ![Image 8 - Analyzer](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/7c219e29-ff49-4053-9a4c-d86dd6e30dca)
 <p align="center">
-Image 8: Analyzer window.
+Image 10: Analyzer window.
 </p>
 
 ### EFO filtering
@@ -170,7 +170,7 @@ The `efo` distribution plot in the Analyzer allows for a quick assessment of whe
 
 ![Image 9 - Analizer inset efo](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/1c84f048-a0b3-4693-a3d1-e44bfbaf2e53)
 <p align="center">
-Image 9: Efo automatic thresholding toolbar.
+Image 11: Efo automatic thresholding toolbar.
 </p>
 
 2.  **Manual thresholding**: this can be done by manually indicating the values in the **Pipeline Toolbar** text boxes or by using the ROI in the **Analyzer** window (either dragging the ROI itself, or setting the ROI ranges via the `RMB` context menu).
@@ -184,7 +184,7 @@ Two approaches can be used again to approach `cfr` filtering:
 
 ![Image 10 - Analyzer inset cfr](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/8e72a4e8-6acb-48f9-87b2-ab87538a602b)
 <p align="center">
-Image 10: Cfr automatic thresholding toolbar.
+Image 12: Cfr automatic thresholding toolbar.
 </p>
 
 2.  **Manual thresholding**: this can be done by manually indicating the values in the **Pipeline Toolbar** text boxes or by using the ROI in the **Analyzer** window (either dragging the ROI itself, or setting the ROI ranges on the `RMB` context menu).
@@ -198,7 +198,7 @@ Two approaches can be used again to approach trace length filtering:
 
 ![Image 11 - Analyzer inset length](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/5796965b-99cb-4883-8562-e68bb54414d1)
 <p align="center">
-Image 11: Trace length thresholding toolbar.
+Image 13: Trace length thresholding toolbar.
 </p>
 
 2. **Manual thresholding**: this can be done by using the ROI in the **Analyzer** window (either dragging the ROI itself, or setting the ROI ranges on the `RMB` context menu).
@@ -228,11 +228,11 @@ This metric is updated in real time, reflecting the changes on the dataset upon 
 
 ## Histogram Plotter
 
-Although the **Data Plotter** can represent any MINFLUX variable as a scatter plot (via its **toolbar**), some variables are easier to interpret when displayed as a histogram (such as `efo`, `cfr` and trace length in the **Analyzer**). The **Histogram Plotter** (`Analysis > Histogram Plotter`) makes possible the representation of additional variables (`eco` and `dwell`) in histogram format outside the **Analyzer**.
+Although the **Data Plotter** can represent any MINFLUX variable as a scatter plot (via its **toolbar**), some variables are easier to interpret when displayed as a histogram (such as `efo`, `cfr` and trace length in the **Analyzer**). The **Histogram Plotter** (`Analysis > Histogram Plotter`) makes possible the representation of additional variables (`eco`, `dwell` and `tim_tot`) in histogram format outside the **Analyzer**.
 
 ![Image 12 - Histogram plotter](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/c8bfc8ac-1e17-49c0-b2da-4421419a7a7c)
 <p align="center">
-Image 12: Histogram Plotter.
+Image 14: Histogram Plotter.
 </p>
 
 ## Trace stats viewer
@@ -265,7 +265,7 @@ Several statistics are reported per trace (`Analysis > Trace Stats Viewer`). The
 
 ![Image 13 - Trace stats viewer](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/4706950e-76e3-4cad-b923-97a4aa196868)
 <p align="center">
-Image 13: Trace Stats Viewer.
+Image 15: Trace Stats Viewer.
 </p>
 
 ## Fourier Ring Correlation analysis
