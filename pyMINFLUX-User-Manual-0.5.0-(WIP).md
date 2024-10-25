@@ -56,7 +56,7 @@ In addition, the **Importer** window allows to specify whether the dataset is th
 
 # pyMINFLUX main window
 
-![Image 2 - Main window](https://github.com/bsse-scf/pyMINFLUX/assets/132583392/b50a13c4-e690-49a4-9836-4c48164fea68)
+![Image 2 - Main window](https://github.com/user-attachments/assets/ad58830a-9071-4379-ab07-7a59017e430e)
 <p align="center">
 Image 2: pyMINFLUX main window.
 </p>
@@ -65,7 +65,7 @@ Image 2: pyMINFLUX main window.
 
 ## Pipeline Toolbar
 
-The **Pipeline Toolbar**, on the left part of the pyMINFLUX main window, contains links and shortcuts to all the analysis tools in the suggested workflow order (**color unmixing**, followed by **fluorophore selection** and **filtering**).
+The **Pipeline Toolbar**, on the left part of the pyMINFLUX main window, contains links and shortcuts to all the analysis tools in the suggested workflow order (**DCR unmixing**, followed by **fluorophore selection** and **filtering**).
 
 <br>
 
@@ -75,7 +75,11 @@ Upon loading, the **Data Plotter** displays the `(x, y)` positions of the locali
 
 The **Data Plotter** view and LUT legend can be exported as images (`RMB > Export...`). Additionally, distances can be measured between any two points on the canvas (`Ctrl+LMB` and dragging on Linux and Windows; `CMD+LMB` and dragging on macOS); and localizations can be selected either individually (`LMB` on individual dots) or with a selection box (`Shift+LMB`).
 
-Since version 0.5.0, it is possible to underlay a confocal image to the MINFLUX dataset in the **Data Plotter**. Abberior iMSPECTOR .msr files can be used as source for the images (`RMB > Add confocal image`). Once loaded, the images present within the file are listed, together with the relevant metadata for their identification. Underlay can be replaced (`RMB > Replace confocal image`) or removed entirely (`RMB > Remove confocal image`).
+Since version 0.5.0, it is possible to underlay a confocal image to the MINFLUX dataset in the **Data Plotter**. Abberior iMSPECTOR .msr files can be used as source for the images (`RMB > Add confocal image`). Once loaded, the images present within the file are listed, together with the relevant metadata for their identification (image and pixel size, as well as detectors used for the acquisition) (Image 3). Underlay can be replaced (`RMB > Replace confocal image`) or removed entirely (`RMB > Remove confocal image`).
+
+<p align="center">
+Image 3: Confocal image selection window.
+</p>
 
 The **toolbar** under the **Data Plotter** includes the settings for color-coding the localizations (by trace, fluorophore ID, z coordinate and time), the option to draw only the average localization for each trace ID, and the drop-down menus to select any MINFLUX variable (`tid`, `tim`, `x`, `y`, `z`, `efo`, `cfr`, `eco`, `dcr`, `dwell` time and the fluorophore ID `fluo`) to be plotted instead of the default `x` and `y`. When a confocal image has been added to the **Data Plotter**, the two checkboxes at the bottom of the toolbar can be used to toggle the visibility of each dataset.
 
