@@ -78,6 +78,9 @@ The **Data Plotter** view and LUT legend can be exported as images (`RMB > Expor
 Since version 0.5.0, it is possible to underlay a confocal image to the MINFLUX dataset in the **Data Plotter**. Abberior iMSPECTOR .msr files can be used as source for the images (`RMB > Add confocal image`). Once loaded, the images present within the file are listed, together with the relevant metadata for their identification (image and pixel size, as well as detectors used for the acquisition) (Image 3). Underlay can be replaced (`RMB > Replace confocal image`) or removed entirely (`RMB > Remove confocal image`).
 
 <p align="center">
+<img width="670" alt="Image 3 - Confocal image selection" src="https://github.com/user-attachments/assets/e8e2d9c6-a747-48bc-8f17-eef4efb91e08">
+</p>
+<p align="center">
 Image 3: Confocal image selection window.
 </p>
 
@@ -86,6 +89,13 @@ The **toolbar** under the **Data Plotter** includes the settings for color-codin
 ### 3D Data Viewer
 
 Since version 0.5.0, pyMINFLUX offers a built-in viewer for 3D data visualization. Once the 3D checkbox on the **toolbar** has been activated, a new drop-down menu with the rendering options (orthogonal or 45 degree perspective) will appear. Zoom is controlled by the mouse wheel, dataset can be rotated by `LMB`-clicking and dragging and centre of rotation can be moved by Shift+`LMB`-clicking and dragging. As for 2D datasets, the resulting image can be exported (`RMB > Export...`)
+
+<p align="center">
+<img width="1112" alt="Image 4 - 3D Viewer" src="https://github.com/user-attachments/assets/c23a504b-1c96-467b-93a1-8b686fccdf64">
+</p>
+<p align="center">
+Image 4: Built-in 3D Viewer.
+</p>
 
 For additional 3D data visualization options, such as the creation of movies, pyMINFLUX offers a [ParaView](https://www.paraview.org/) plug-in. You can download it as a zip archive from [here](https://github.com/bsse-scf/pyMINFLUX/releases/latest/download/pyminflux_reader.zip). Extract the zip file to your favorite location (in a multi-user environment, make sure that this location can be reached by ParaView for all users). To install it, select `Manage Plugins...` from ParaView's `Tools` menu, click on `Load New...` (Image 5, A) and select the `pyminflux_reader.py` file you just downloaded and extracted. Then expand the newly added `pyminflux_reader` plugin by clicking on the triangle next to it and check `Auto Load` (Image 5, B). From now on, the plug-in will be automatically loaded when ParaView starts.
 
