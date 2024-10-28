@@ -1,12 +1,10 @@
-# Troubleshooting
-
-### How to allow running pyMINFLUX on Windows 
+# How to allow running pyMINFLUX on Windows 
 
 Windows will not allow pyMINFLUX to run directly on Windows, because pyMINFLUX.exe is not digitally signed. If you see a dialog that says: **"Windows protected your PC: Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app may put your PC at risk. More info".**
 
 By clicking on "More info", you will be given the option to **"Run anyway"**. After you have clicked on this button once, pyMINFLUX will be allowed to start with no more complaints.
 
-### How to allow running pyMINFLUX.app on macOS (*a.k.a.* how to remove pyMINFLUX.app from macOS's quarantine)
+# How to allow running pyMINFLUX.app on macOS (*a.k.a.* how to remove pyMINFLUX.app from macOS's quarantine)
 
 Recent version of macOS may prevent pyMINFLUX.app from running with following error: **pyMINFLUX.app is damaged and can't be opened. You should move it to the Bin.** This confusing message indicates that we are not *known* developers.
 
