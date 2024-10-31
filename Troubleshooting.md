@@ -4,11 +4,15 @@
 
 Windows may not allow pyMINFLUX to run directly on Windows, because pyMINFLUX.exe is not digitally signed.
 
-![Windows protected your PC: Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app may put your PC at risk.](./img/windows_defender_one.png)
+<p align="center">
+    <img src="./img/windows_defender_one.png" width="400px" alt="Windows protected your PC: Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app may put your PC at risk">
+</p>
 
 By clicking on "More info", you will be given the option to **"Run anyway"**. 
 
-![Run anyway.](./img/windows_defender_two.png)
+<p align="center">
+    <img src="./img/windows_defender_two.png" width="400px" alt="Run anyway.">
+</p>
 
 After you have clicked on this button once, pyMINFLUX will be allowed to start with no more complaints.
 
@@ -16,7 +20,9 @@ After you have clicked on this button once, pyMINFLUX will be allowed to start w
 
 Recent version of macOS may prevent pyMINFLUX.app from running with following error:
 
-![pyMINFLUX.app is damaged and can't be opened. You should move it to the Bin.](./img/macos_quarantine.png)
+<p align="center">
+    <img src="./img/macos_quarantine.png" width="300px" alt="yMINFLUX.app is damaged and can't be opened. You should move it to the Bin.">
+</p>
 
 This confusing message indicates that we are not *known* developers.
 
