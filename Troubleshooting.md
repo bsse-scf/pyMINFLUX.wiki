@@ -32,8 +32,6 @@ If this happens, please do the following:
 * Check whether the app has been quarantined by macOS:
 ```bash
 xattr -l /Applications/pyMINFLUX.app
-com.apple.provenance:
-com.apple.quarantine: 0183;671bc177;Safari;6F20...
 ``` 
 * If `xattr -l` returns a `com.apple.quarantine` string, then pyMINFLUX.app is indeed prevented from running by the operating system .
 * To remove the app from quarantine, run the following command:
@@ -43,6 +41,5 @@ xattr -d com.apple.quarantine /Applications/pyMINFLUX.app
 * Run `xattr -l` again to confirm that the quarantine attribute has been removed:
 ```bash
 xattr -l /Applications/pyMINFLUX.app
-com.apple.provenance:
 ```
 * Double-click the pyMINFLUX.app icon in Applications: the app should now start successfully!
