@@ -59,8 +59,6 @@ In addition, the **Importer** window allows to specify whether the dataset is th
 Image 2: pyMINFLUX main window.
 </p>
 
-<br>
-
 ## Pipeline Toolbar
 
 The **Pipeline Toolbar**, on the left part of the pyMINFLUX main window, contains links and shortcuts to all the analysis tools in the suggested workflow order (**Multiplexing** options, followed by **Active channel** selection and **Filtering** tools).
@@ -82,6 +80,8 @@ Since version 0.5.0, it is possible to underlay a confocal image to the MINFLUX 
 Image 3: Confocal image selection window.
 </p>
 
+<br>
+
 The **toolbar** under the **Data Plotter** includes the settings for color-coding the localizations (by trace, fluorophore ID, z coordinate and time), the option to draw only the average localization for each trace ID, and the drop-down menus to select any MINFLUX variable (`tid`, `tim`, `x`, `y`, `z`, `efo`, `cfr`, `eco`, `dcr`, `dwell` time and the fluorophore ID `fluo`) to be plotted instead of the default `x` and `y`. When a confocal image has been added to the **Data Plotter**, the two checkboxes at the bottom of the toolbar can be used to toggle the visibility of each dataset.
 
 > From version 0.7.0, the `y` axis has been flipped on the **Data Plotter** to match data orientation on iMSPECTOR.
@@ -94,6 +94,8 @@ Since version 0.5.0, pyMINFLUX offers a built-in viewer for 3D data visualizatio
 <p align="center">
 Image 4: Built-in 3D Viewer.
 </p>
+
+<br>
 
 Since version 0.7.0, the ParaView](https://www.paraview.org/) plugin has been deprecated. In order to transfer data from pyMINFLUX to ParaView for additional 3D data visualization options, such as the creation of movies, a `.csv` file can be exported from pyMINFLUX and imported into ParaView via the built-in reader.
 
@@ -116,6 +118,8 @@ The **Combiner** tool (Image 5) allows for the coregistration and concatenation 
 <p align="center">
 Image 5: Combiner dialog.
 </p>
+
+<br>
 
 Upon opening, the **Combiner** displays the position of the MBM beads detected on the ZARR files as circles (first dataset) and squares (any subsequent dataset added)(Image 5, A). An XY representation is depicted by default (Z projection in the case of 3D datasets), this can be changed via the drop-downs by the top-left of the plot.
 
@@ -154,6 +158,8 @@ The dialog starts by displaying a histogram with the distribution of `dcr` value
 Image 6: Unmixer window: DCR unmixing.
 </p>
 
+<br>
+
 For ratiometric two-color MINFLUX acquisitions, localizations can be assigned to a specific fluorophore species based on its `dcr` value in two ways:
 
 1.  **Automatic assignment**: after specifying the number of fluorophores in the drop-down menu, the **Detect** button applies a Gaussian-mixture model fitting to separate the two populations, each one highlighted with a different color in the histogram.
@@ -163,12 +169,16 @@ For ratiometric two-color MINFLUX acquisitions, localizations can be assigned to
 Image 7: Automatic DCR unmixing toolbar.
 </p>
 
+<br>
+
 2.  **Manual assignment**: the user enters a `dcr` threshold value to split the distribution; the **Preview** button highlights the resulting populations.
 
 <img alt="Image 8 - Unmixer inset Manual" src="https://github.com/user-attachments/assets/6e4a17f2-fe52-41a5-99db-e50493e6b446" />
 <p align="center">
 Image 8: Manual DCR unmixing toolbar.
 </p>
+
+<br>
 
 Once two species are found, the bottom of the **DCR unmixing** window will show the same custom channel naming options as the **Combiner** dialog.
 
@@ -186,6 +196,8 @@ The **Time splitting** dialog allows to crop an acquisition into different chann
 <p align="center">
 Image 9: Unmixer window: Time splitting.
 </p>
+
+<br>
 
 First, the number of imaging cycles is specified on the **Number of splits** field and applied via the **Show** button. A number of sliding ROIs equal to the specified splits is then displayed over the histogram (depicting the localization ratio over time in localizations per minute). The limits of the ROIs can be defined manually or by setting the boundaries (in minutes) via (`RMB > Set boundaries...`). Similar custom channel naming options as those on the **Combiner** and **DCR unmixing** dialogs are displayed at the bottom of the dialog.
 
@@ -207,6 +219,8 @@ The **Time Inspector** can be accessed through the corresponding button in the p
 Image 10: Time Inspector window.
 </p>
 
+<br>
+
 The Time Inspector allows time-based cropping of the dataset, for instance to remove the initial minutes of the acquisition or an interval with poor sample stabilization. For this purpose, the ROI on the histogram can either be resized and dragged or specified via `RMB > Set range`. The localizations included in it can be either kept or removed by clicking the corresponding button in the toolbar at the top (Image 10, B and C respectively).
 
 > Unlike the **Time splitting** option, that divides a dataset into multiple channels, the **Time inspector** will discard or keep data based on acquisition time generating only one channel.
@@ -221,6 +235,8 @@ The **Analyzer** can be accessed through the corresponding button in the pipelin
 <p align="center">
 Image 11: Analyzer window.
 </p>
+
+<br>
 
 ### Trace length filtering
 
