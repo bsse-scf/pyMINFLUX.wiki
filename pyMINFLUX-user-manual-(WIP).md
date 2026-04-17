@@ -97,7 +97,6 @@ Image 4: Built-in 3D Viewer.
 
 Since version 0.7.0, the ParaView](https://www.paraview.org/) plugin has been deprecated. In order to transfer data from pyMINFLUX to ParaView for additional 3D data visualization options, such as the creation of movies, a `.csv` file can be exported from pyMINFLUX and imported into ParaView via the built-in reader.
 
-
 <br>
 
 ## Dataframe Inspector
@@ -106,7 +105,6 @@ The **Dataframe Inspector** allows for manual inspection of all MINFLUX variable
 
 <br>
 <br>
-
 
 # Multiplexing tools
 
@@ -141,7 +139,7 @@ By clicking "OK" at the bottom-right of the **Combiner** dialog, both datasets a
 > The transformation matrix used for the alignment is specified on the console under (`View > Console`).
 > If more than three bead pairs are defined, the second dataset is both translated and rotated relative to the first one. When less than three are available, only translation is applied.
 
- 
+<br>
 
 ## Unmixer
 
@@ -180,9 +178,6 @@ Regardless of the method used for classification, the **Assign** button assigns 
 
 > For specially challenging datasets, it is possible to use the spectral information from all relocalised iterations in the unmixing process. By activating the **Pool DCR values (ECO-weighted)** checkbox on the **Importer** window (Image 1), `dcr` is not directly read from the selected iteration, but calculated as the weighted average (by `eco`, thus photons) of all relocalised iterations in the sequence. This way, fluctuations in the `dcr` value are averaged out, resulting in better separated peaks in the **Unmixer**.
 
-
-<br>
-
 ### Time splitting
 
 The **Time splitting** dialog allows to crop an acquisition into different channels based on time. This tool can be used, for instance, to process Exchange-PAINT measurements on which the recording process was not interrupted between imaging cycles.
@@ -200,7 +195,6 @@ By clicking the **Assign** button, the dataset (or channel) is divided based on 
 
 <br>
 <br>
-
 
 # Filtering tools
 
@@ -290,7 +284,8 @@ This metric is updated in real time, reflecting the changes on the dataset upon 
 
 > The solid vertical line in the plot indicates the median value, with the dashed ones corresponding to the interquartile ranges.
 
-
+<br>
+<br>
 
 # Other analysis tools
 
@@ -302,6 +297,8 @@ Although the **Data Plotter** can represent any MINFLUX variable as a scatter pl
 <p align="center">
 Image 15: Histogram Plotter.
 </p>
+
+<br>
 
 ## Trace stats viewer
 
@@ -335,6 +332,8 @@ Several statistics are reported per trace (`Analysis > Trace Stats Viewer`). The
 <p align="center">
 Image 16: Trace Stats Viewer.
 </p>
+
+<br>
 
 ## Fourier Ring Correlation analysis
 
