@@ -27,7 +27,7 @@ Once a file has been loaded, pyMINFLUX will analyse the structure of the dataset
 The outcome will depend on the nature of the loaded dataset, and will reflect some of the characteristics of the MINFLUX sequence used for the acquisition.
 
 <br>
-<img width="5253" height="2842" alt="Image 1 - Importer" src="https://github.com/user-attachments/assets/e0c766d4-4513-41d7-9dbc-842bf6b6784d" />
+<img alt="Image 1 - Importer" src="https://github.com/user-attachments/assets/e0c766d4-4513-41d7-9dbc-842bf6b6784d" />
 <p align="center">
 Image 1: Importer window.
 </p>
@@ -54,7 +54,7 @@ In addition, the **Importer** window allows to specify whether the dataset is th
 
 # pyMINFLUX main window
 
-<img width="11217" height="8174" alt="Image 2 - Main window" src="https://github.com/user-attachments/assets/0e2a28a1-d645-4881-bbaa-ea94503090c1" />
+<img alt="Image 2 - Main window" src="https://github.com/user-attachments/assets/0e2a28a1-d645-4881-bbaa-ea94503090c1" />
 <p align="center">
 Image 2: pyMINFLUX main window.
 </p>
@@ -77,7 +77,7 @@ The **Data Plotter** view and LUT legend can be exported as images (`RMB > Expor
 
 Since version 0.5.0, it is possible to underlay a confocal image to the MINFLUX dataset in the **Data Plotter**. Abberior iMSPECTOR .msr files can be used as source for the images (`RMB > Add confocal image`). Once loaded, the images present within the file are listed, together with the relevant metadata for their identification (image and pixel size, as well as detectors used for the acquisition) (Image 3). Underlay can be replaced (`RMB > Replace confocal image`) or removed entirely (`RMB > Remove confocal image`).
 
-<img width="670" height="702" alt="Image 3 - Confocal image selection" src="https://github.com/user-attachments/assets/950de2f2-dbc3-4b0b-92e8-dbf08fbbc3a9" />
+<img alt="Image 3 - Confocal image selection" src="https://github.com/user-attachments/assets/950de2f2-dbc3-4b0b-92e8-dbf08fbbc3a9" />
 <p align="center">
 Image 3: Confocal image selection window.
 </p>
@@ -90,7 +90,7 @@ The **toolbar** under the **Data Plotter** includes the settings for color-codin
 
 Since version 0.5.0, pyMINFLUX offers a built-in viewer for 3D data visualization. Once the 3D checkbox on the **toolbar** has been activated, a new drop-down menu with the rendering options (orthogonal or 45 degree perspective) will appear. Zoom is controlled by the mouse wheel, dataset can be rotated by `LMB`-clicking and dragging and centre of rotation can be moved by Shift+`LMB`-clicking and dragging. As for 2D datasets, the resulting image can be exported (`RMB > Export...`)
 
-<img width="1112" height="940" alt="Image 4 - 3D Viewer" src="https://github.com/user-attachments/assets/e8ba54fd-cbf2-4e16-8f88-4d57a6206471" />
+<img alt="Image 4 - 3D Viewer" src="https://github.com/user-attachments/assets/e8ba54fd-cbf2-4e16-8f88-4d57a6206471" />
 <p align="center">
 Image 4: Built-in 3D Viewer.
 </p>
@@ -114,7 +114,7 @@ The **Dataframe Inspector** allows for manual inspection of all MINFLUX variable
 
 The **Combiner** tool (Image 5) allows for the coregistration and concatenation of files generated, for instance, during different Exchange-PAINT imaging rounds. This tool uses the Minflux Beamline Monitoring (MBM) data during the alignment process, which requires data input in ZARR format (compatible with files generated with iMSPECTOR 2410 or higher). The dialog can be opened via the dedicated button on the **Pipeline Toolbar** (Image 2, C) or by pushing Shift while opening a file via the drag-and-drop procedure.
 
-<img width="12601" height="7835" alt="Image 5 - Combiner" src="https://github.com/user-attachments/assets/7fbe6b78-0486-4ed2-9f3d-24a53a818fcc" />
+<img alt="Image 5 - Combiner" src="https://github.com/user-attachments/assets/7fbe6b78-0486-4ed2-9f3d-24a53a818fcc" />
 <p align="center">
 Image 5: Combiner dialog.
 </p>
@@ -151,7 +151,7 @@ The **Unmixer** can be accessed through the corresponding button in the pipeline
 
 The dialog starts by displaying a histogram with the distribution of `dcr` values in the dataset (the bin size is automatically calculated according to the data range, but it can also be manually adjusted in the **Histogram settings** tab).
 
-<img width="7601" height="6167" alt="Image 6 - Unmixer" src="https://github.com/user-attachments/assets/0bce35c0-911e-459f-85b8-9382f8f6f6e8" />
+<img alt="Image 6 - Unmixer" src="https://github.com/user-attachments/assets/0bce35c0-911e-459f-85b8-9382f8f6f6e8" />
 <p align="center">
 Image 6: Unmixer window: DCR unmixing.
 </p>
@@ -160,14 +160,14 @@ For ratiometric two-color MINFLUX acquisitions, localizations can be assigned to
 
 1.  **Automatic assignment**: after specifying the number of fluorophores in the drop-down menu, the **Detect** button applies a Gaussian-mixture model fitting to separate the two populations, each one highlighted with a different color in the histogram.
 
-<img width="6430" height="1182" alt="Image 7 - Unmixer inset Auto" src="https://github.com/user-attachments/assets/a7bcdadd-b426-4862-a33f-97f40905b687" />
+<img alt="Image 7 - Unmixer inset Auto" src="https://github.com/user-attachments/assets/a7bcdadd-b426-4862-a33f-97f40905b687" />
 <p align="center">
 Image 7: Automatic DCR unmixing toolbar.
 </p>
 
 2.  **Manual assignment**: the user enters a `dcr` threshold value to split the distribution; the **Preview** button highlights the resulting populations.
 
-<img width="6430" height="1182" alt="Image 8 - Unmixer inset Manual" src="https://github.com/user-attachments/assets/6e4a17f2-fe52-41a5-99db-e50493e6b446" />
+<img alt="Image 8 - Unmixer inset Manual" src="https://github.com/user-attachments/assets/6e4a17f2-fe52-41a5-99db-e50493e6b446" />
 <p align="center">
 Image 8: Manual DCR unmixing toolbar.
 </p>
@@ -187,7 +187,7 @@ Regardless of the method used for classification, the **Assign** button assigns 
 
 The **Time splitting** dialog allows to crop an acquisition into different channels based on time. This tool can be used, for instance, to process Exchange-PAINT measurements on which the recording process was not interrupted between imaging cycles.
 
-<img width="912" height="740" alt="Image 9 - Unmixer, time splitting" src="https://github.com/user-attachments/assets/9b8f943e-6123-41f0-afa8-804b9cf5a831" />
+<img alt="Image 9 - Unmixer, time splitting" src="https://github.com/user-attachments/assets/9b8f943e-6123-41f0-afa8-804b9cf5a831" />
 <p align="center">
 Image 9: Unmixer window: Time splitting.
 </p>
@@ -208,7 +208,7 @@ By clicking the **Assign** button, the dataset (or channel) is divided based on 
 
 The **Time Inspector** can be accessed through the corresponding button in the pipeline toolbar (Image 2, F). By default, it shows the number of localizations per minute over the course of the MINFLUX measurement. Alternatively, the average localization precision per minute (optionally weighted by its standard error) can be selected from the drop-down menu (Image 10, A).
 
-<img width="3801" height="3155" alt="Image 10 - Time inspector" src="https://github.com/user-attachments/assets/6b1b73bb-1517-41b5-a7bb-4433f84895ad" />
+<img alt="Image 10 - Time inspector" src="https://github.com/user-attachments/assets/6b1b73bb-1517-41b5-a7bb-4433f84895ad" />
 <p align="center">
 Image 10: Time Inspector window.
 </p>
@@ -223,7 +223,7 @@ The Time Inspector allows time-based cropping of the dataset, for instance to re
 
 The **Analyzer** can be accessed through the corresponding button in the pipeline toolbar (Image 2, G), it includes the `efo` and `cfr` profile for the active fluorophore (Image 11, A and B respectively), its trace length distribution (Image 11, C), as well as the localization precision distribution for all axis (Image 11, D).
 
-<img width="9875" height="7834" alt="Image 11 - Analyzer" src="https://github.com/user-attachments/assets/a07eb4f9-f758-4f9c-aaaf-b87d878ffe23" />
+<img alt="Image 11 - Analyzer" src="https://github.com/user-attachments/assets/a07eb4f9-f758-4f9c-aaaf-b87d878ffe23" />
 <p align="center">
 Image 11: Analyzer window.
 </p>
@@ -235,7 +235,7 @@ Two approaches can be used again to approach trace length filtering:
 
 1. **Percentile-based thresholding**: for this, the top percentile cutoff value is specified by the user.
 
-<img width="8517" height="791" alt="Image 12 - Analyzer inset length" src="https://github.com/user-attachments/assets/fb506ac8-61fe-4bbe-83ec-771ecc8a35bf" />
+<img alt="Image 12 - Analyzer inset length" src="https://github.com/user-attachments/assets/fb506ac8-61fe-4bbe-83ec-771ecc8a35bf" />
 <p align="center">
 Image 12: Trace length thresholding toolbar.
 </p>
@@ -251,7 +251,7 @@ The `efo` distribution plot in the Analyzer allows for a quick assessment of whe
 
 1.  **Automatic thresholding**: for this, the expected frequency of single emitters (in Hz) indicated in the corresponding field in the **EFO Thresholding** tab is used. The **Detect** button will automatically find the minimum in the histogram closest to twice the expected frequency. Please notice that the expected frequency can be set and saved in the application options.
 
-<img width="8517" height="791" alt="Image 13 - Analizer inset efo" src="https://github.com/user-attachments/assets/3329cd9d-a7a4-4b65-8ce2-0c5b0b4c788f" />
+<img alt="Image 13 - Analizer inset efo" src="https://github.com/user-attachments/assets/3329cd9d-a7a4-4b65-8ce2-0c5b0b4c788f" />
 <p align="center">
 Image 13: Efo automatic thresholding toolbar.
 </p>
@@ -265,7 +265,7 @@ Two approaches can be used again to approach `cfr` filtering:
 
 1.  **Automatic thresholding**: for this, the `cfr` measurements are expected to be approximately normally distributed. The (lower and/or upper) cutoff values are defined as the user-specified number of robust standard deviations (the mean absolute deviation divided by 0.67449) away from the median.
 
-<img width="8517" height="791" alt="Image 14 - Analyzer inset cfr" src="https://github.com/user-attachments/assets/523c1542-9030-4526-a563-d3a3111ca51a" />
+<img alt="Image 14 - Analyzer inset cfr" src="https://github.com/user-attachments/assets/523c1542-9030-4526-a563-d3a3111ca51a" />
 <p align="center">
 Image 14: Cfr automatic thresholding toolbar.
 </p>
@@ -298,7 +298,7 @@ This metric is updated in real time, reflecting the changes on the dataset upon 
 
 Although the **Data Plotter** can represent any MINFLUX variable as a scatter plot (via its **toolbar**), some variables are easier to interpret when displayed as a histogram (such as `efo`, `cfr` and trace length in the **Analyzer**). The **Histogram Plotter** (`Analysis > Histogram Plotter`) makes possible the representation of additional variables (`eco`, `dwell` and `tim_tot`) in histogram format outside the **Analyzer**.
 
-<img width="3801" height="3084" alt="Image 15 - Histogram plotter" src="https://github.com/user-attachments/assets/0b9454de-e7e9-4bdc-b057-16dc0b786bd6" />
+<img alt="Image 15 - Histogram plotter" src="https://github.com/user-attachments/assets/0b9454de-e7e9-4bdc-b057-16dc0b786bd6" />
 <p align="center">
 Image 15: Histogram Plotter.
 </p>
@@ -331,7 +331,7 @@ Several statistics are reported per trace (`Analysis > Trace Stats Viewer`). The
 
 `total_dist`: total distance covered by a given `tid`.
 
-<img width="5051" height="3084" alt="Image 16 - Trace stats viewer" src="https://github.com/user-attachments/assets/a71856e2-10f3-4187-96f0-c4e3951eaeee" />
+<img alt="Image 16 - Trace stats viewer" src="https://github.com/user-attachments/assets/a71856e2-10f3-4187-96f0-c4e3951eaeee" />
 <p align="center">
 Image 16: Trace Stats Viewer.
 </p>
