@@ -97,7 +97,7 @@ Image 4: Built-in 3D Viewer.
 
 <br>
 
-Since version 0.7.0, the ParaView](https://www.paraview.org/) plugin has been deprecated. In order to transfer data from pyMINFLUX to ParaView for additional 3D data visualization options, such as the creation of movies, a `.csv` file can be exported from pyMINFLUX and imported into ParaView via the built-in reader.
+>Since version 0.7.0, the ParaView](https://www.paraview.org/) plugin has been deprecated. In order to transfer data from pyMINFLUX to ParaView for additional 3D data visualization options, such as the creation of movies, a `.csv` file can be exported from pyMINFLUX and imported into ParaView via the built-in reader.
 
 <br>
 
