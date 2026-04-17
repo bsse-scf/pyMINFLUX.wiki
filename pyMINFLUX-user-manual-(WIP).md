@@ -97,7 +97,7 @@ Image 4: Built-in 3D Viewer.
 
 <br>
 
->Since version 0.7.0, the ParaView](https://www.paraview.org/) plugin has been deprecated. In order to transfer data from pyMINFLUX to ParaView for additional 3D data visualization options, such as the creation of movies, a `.csv` file can be exported from pyMINFLUX and imported into ParaView via the built-in reader.
+>Since version 0.7.0, the ParaView](https://www.paraview.org/) plugin has been deprecated. In order to transfer data from pyMINFLUX to ParaView for additional 3D data visualization options, such as the creation of movies, a `.csv` file can be exported from pyMINFLUX and imported into ParaView via its built-in reader.
 
 <br>
 
@@ -132,6 +132,7 @@ The right part of the dialog (Image 5, B) shows the pairs of MBM beads used for 
 Regardless of the method used, once the MBM beads have been paired, the transformation matrix can be defined via the "Calculate Alignment" button (this is pre-calculated if clear pairs with the same reference name are found). This will also display the mean residual distance for all beads, as well as the value per pair on the table (with values below 5 nm highlighted in green, between 5 and 10 nm in orange and above 10 nm in red). To exclude a pair of beads from the analysis, select "None" on the corresponding drop-down menu for that pair and recalculate the alignment via the "Calculate Alignment" button.
 
 > In order to compensate for small variations between subsequent MBM measurements, the coordinates shown and used for the alignment represent the average of the first three MBM measurements in the dataset for each bead.
+
 > Only beads used for drift correction (with an orange indicator next to their name on iMSPECTOR upon export) can be chosen as reference for the alignment process.
 
 Custom names can be assigned to each of the channels in the combined dataset via the section at the bottom of the **Combiner** dialog (Image 5, C). The background color for each channel matches the displayed MBM beads positions and future dataset coloring on the **Data Plotter** when color-coding by fluorophore ID is applied. 
