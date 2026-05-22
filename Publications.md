@@ -1,3 +1,5 @@
+The following publications have used pyMINFLUX:
+
 _Hacke M, Kaplan C, Laketa V, Heilemann M, Müller B, Kräusslich HG_.  
 **Multiplex 3D Nanoscopy Resolves Nanoarchitecture of Human Immunodeficiency Virus**.  
 ACS Nano. 2026 Jan 20;20(2):1911-1927.
