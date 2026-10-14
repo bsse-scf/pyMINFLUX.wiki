@@ -411,6 +411,8 @@ The **Options** window allows to customize several aspects of the software:
 1.  **Minimum number of trace localizations** allows to select the minimum number of localizations within a trace to be considered for plotting and precision calculation. This is applied upon loading and after each filtering step (that it, if the length of a trace falls under the threshold after any filtering step, it will be dropped).
 
 2.  **z scaling factor** to compensate for the refractive index mismatch between the coverglass and the sample.
+
+> By default, pyMINFLUX applies a **z scaling factor** of 0.7, as calculated by [Gwosch et al. (2020)](https://www.nature.com/articles/s41592-019-0688-0) .
   
 3.  **EFO bin size (Hz)** to be used for `efo` distribution plotting on the Analyzer (it defaults to 1 kHz)
 
